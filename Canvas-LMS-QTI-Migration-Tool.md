@@ -1,4 +1,6 @@
-# QTIMigrationTool
+# Canvas-LMS QTIMigrationTool
+
+### This is an unofficial install guide for [Canvas LMS](https://github.com/instructure/canvas-lms), on [Debian 10](https://www.debian.org/News/2019/20190706)  
 
 The QTIMigrationTool needs to be installed to enable copying or importing quiz content. Instructions are at https://github.com/instructure/QTIMigrationTool/wiki.  
 After installation, ensure the plugin is active in Site Admin -> Plugins -> QTI Converter  
