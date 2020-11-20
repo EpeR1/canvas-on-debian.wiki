@@ -1,4 +1,3 @@
-# Canvas-LMS QTIMigrationTool
 
 ### This is an unofficial install guide for [Canvas LMS](https://github.com/instructure/canvas-lms), on [Debian 10](https://www.debian.org/News/2019/20190706)  
 
