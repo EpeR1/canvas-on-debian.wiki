@@ -1,5 +1,5 @@
 
-### This is an unofficially upgraded installation guide for [Canvas LMS](https://github.com/instructure/canvas-lms), on [Debian 10](https://www.debian.org/News/2019/20190706)  
+### This is an unofficially upgraded installation guide for [Canvas LMS](https://github.com/instructure/canvas-lms), on [Debian 10](https://www.debian.org/News/2019/20190706).  
 
 Canvas includes a new rich content editor component to support a consistent editor experience across multiple applications in the Canvas ecosystem.  
 To make use of this component you need to run a supporting API server.  
