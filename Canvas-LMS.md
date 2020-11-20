@@ -4,12 +4,12 @@
 
 Canvas requires ~8.2GB of RAM during building, and the Linux kernel uses ~2GB RAM.  
 Canvas's modules are consuming at least 4GB of HDD.  
-The absolute minimum hardware requirements is: **10GB RAM** and **6GB** free space on HDD! (Really!)
+The absolute minimum hardware requirements is: **10GB RAM** and **6GB** free space on HDD! (Really!)  
 (And a Multi-Core CPU is beneficial)
 
 ## Canvas User
 
-Set up or choose a user you want the Canvas Rails application to run as. This can be the same user as your webserver (www-data on Debian/Ubuntu), your personal user account, or something else. Once you've chosen or created a new user, you need to change the ownership of key files in your application root to that user.
+Set up or choose a user you want the Canvas Rails application to run as. This can be the same user as your webserver (www-data on Debian/Ubuntu), your personal user account, or something else. Once you've chosen or created a new user, you need to change the ownership of key files in your application root to that user.  
 
     
     root@server:/$ useradd -p "*"  -m --home "/var/canvas" --shell "/bin/bash" --system "www-canvas" 
