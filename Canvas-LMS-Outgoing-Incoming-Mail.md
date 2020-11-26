@@ -1,3 +1,3 @@
 # Outgoing Mail Settings
 
-#Incoming Mail settings
+# Incoming Mail settings
