@@ -471,7 +471,8 @@ Below are instructions for setting up redis.
 
 ## Log files
 Canvas produces logs under the `/var/canvas/log` folder.
-
+By default, the loglevel is **debug**, so this folder can grow to very large (in 1-10GB/day steps), so you'll may need a log-rotation script setting up.  
+More about log-rotation [here](https://www.tecmint.com/install-logrotate-to-manage-log-rotation-in-linux/)
 
 
 ## Ready, set, go!
