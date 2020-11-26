@@ -3,14 +3,15 @@
 ## Hardware
 
 Canvas requires ~8.2GB of RAM during building, and the Linux kernel uses ~2GB RAM.  
-Canvas's modules are consuming at least 4GB of HDD.  
-The absolute minimum hardware requirements is: **10GB RAM** and **6GB** free space on HDD! (Really!)  
+Canvas's modules are consuming at least 10GB of HDD.  
+The absolute minimum hardware requirements is: **10GB RAM** and **12GB** free space on HDD! (Really!)  
 (And a Multi-Core CPU is beneficial)
 
 ## Canvas User
 
-Set up or choose a user you want the Canvas Rails application to run as. This can be the same user as your webserver (www-data on Debian/Ubuntu), your personal user account, or something else. Once you've chosen or created a new user, you need to change the ownership of key files in your application root to that user.  
+Set up or choose a user you want the Canvas Rails application to run as. This can be the same user as your webserver (*www-data* on *Debian/Ubuntu*), your personal user account, or something else. Once you've chosen or created a new user, you need to change the ownership of key files in your application root to that user.  
 
+The following example will create a system user for canvas:  
     
     root@server:/$ useradd -p "*"  -m --home "/var/canvas" --shell "/bin/bash" --system "www-canvas" 
     root@server:/$ chage --mindays 0 --maxdays 99999 --warndays 7 "www-canvas"
@@ -19,7 +20,7 @@ Set up or choose a user you want the Canvas Rails application to run as. This ca
 
 ## Dependency Installation (Debian 10+)
 
-Canvas now requires Ruby, Postgresql, Apache2, etc...  
+Canvas requires Ruby, Postgresql, Apache2, etc...  
 
     root@server:/$ apt update
     root@server:/$ apt install ruby ruby-dev zlib1g-dev libxml2-dev \
@@ -36,16 +37,19 @@ Nodejs 10.x is required, and also available in Debian 10+
 
 Canvas now prefers yarn instead of npm.  
 
-* **Note #1:** As of 15Sep2018, the required yarn version is 1.10.1, specifically `sudo apt-get install yarn=1.10.1-1` )  
-* **Note #2:** Since Yarn v1.22.5, `yarnpkg` is part of Yarn, but requires nodejs10+, which is available in Debian10+, so you don't need to install nodejs from external source!  
+* **Note #1:** As of *Sep. 15, 2018*, the required yarn version is 1.10.1, specifically: `sudo apt-get install yarn=1.10.1-1` )  
+* **Note #2:** Since Yarn v1.22.5, `yarnpkg` is part of Yarn, but requires *nodejs 10+*, which is available in *Debian 10+*, so you don't need to install *nodejs* from external source!  
 
       root@server:/$ curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
       root@server:/$ echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
       root@server:/$ sudo apt update && sudo apt install yarn
  
- (If Canvas's folder is available now you can install the node modules also:)  
+ * **Note #3:** If Canvas's folder is available already, you can install the node modules also:  
+ (but not required in this point)
 
-    root@server:/var/canvas$ yarn install
+       root@server:/$ cd /var/canvas  
+       root@server:/var/canvas$ yarn install  
+
     
 More info: [Yarn Classic installation](https://classic.yarnpkg.com/en/docs/install/#debian-stable)  
     
@@ -53,7 +57,8 @@ More info: [Yarn Classic installation](https://classic.yarnpkg.com/en/docs/insta
 
 ## Configuring Postgres
 
-After installing Postgres, you will need to set your system username as a postgres superuser. You can do so by running the following commands:  
+After installing Postgres, you will need to set your system username as a postgres superuser.  
+You can do so by running the following commands:  
 
     root@server:/$ sudo -u postgres createuser $USER
     root@server:/$ sudo -u postgres psql -c "alter user $USER with superuser" postgres
