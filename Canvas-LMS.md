@@ -492,5 +492,7 @@ There are many other aspects of Canvas that you can now configure, having a work
 
 # QTIMigrationTool
 
+More info [here](https://github.com/EpeR1/canvas-on-debian/wiki/Canvas-LMS-QTI-Migration-Tool)
 
 # Rich Content Editor
+More info [here](https://github.com/EpeR1/canvas-on-debian/wiki/Canvas-LMS-Rich-Content-Editor)
