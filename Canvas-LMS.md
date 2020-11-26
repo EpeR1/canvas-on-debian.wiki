@@ -1,4 +1,4 @@
-### This is an unofficially upgraded installation guide for [Canvas LMS](https://github.com/instructure/canvas-lms), on [Debian 10](https://www.debian.org/News/2019/20190706).   
+### This is an unofficially upgraded [installation guide](https://github.com/instructure/canvas-lms/wiki/Production-Start) for [Canvas LMS](https://github.com/instructure/canvas-lms), on [Debian 10](https://www.debian.org/News/2019/20190706).   
 
 ## Hardware
 
@@ -77,8 +77,8 @@ You will need to set up a Canvas user inside of Postgres.
     
 ## Getting the code
 
-The Canvas code location, where it will run from, in this example will be: `/var/canvas`, but you can choose something else.  
-We'll be referring to `/var/canvas` (or whatever you chose) as your Rails application root.  
+The Canvas code location, (where it will run from) in this example will be: **`/var/canvas`**, but you can choose something else.  
+We'll be referring to **`/var/canvas`** (or whatever you chose) as Rails application root!  
 
 ### Using Git
 
@@ -93,11 +93,12 @@ Once you have a copy of Git installed on your system, getting the latest source 
 ## Dependency Installation  
 
 ### Ruby Gems
-Most of Canvas' dependencies are Ruby Gems. Ruby Gems are a Ruby-specific package management system that operates orthogonally to operating-system package management systems.
+Most of Canvas' dependencies are Ruby Gems.  
+Ruby Gems are a Ruby-specific package management system that operates orthogonally to operating-system package management systems.
 
 ### Bundler and Canvas dependencies
 
-Canvas uses Bundler as an additional layer on top of Ruby Gems to manage versioned dependencies. Bundler is great!
+Canvas uses Bundler as an additional layer on top of Ruby Gems to manage versioned dependencies.
 
     root@server:/var/canvas$  sudo gem install bundler --version 1.13.6
     root@server:/var/canvas$  bundle _1.13.6_ install --path vendor/bundle
@@ -112,6 +113,7 @@ Then install the node modules:
 
     
     
+
     
 ## Canvas default configuration
 
