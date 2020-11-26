@@ -23,10 +23,19 @@ The following example will create a system user for canvas:
 Canvas requires Ruby, Postgresql, Apache2, etc...  
 
     root@server:/$ apt update
-    root@server:/$ apt install ruby ruby-dev zlib1g-dev libxml2-dev \
+    root@server:/$ apt install zlib1g-dev libxml2-dev \
             libsqlite3-dev postgresql libpq-dev \
             libxmlsec1-dev curl make g++ python \
             git gnupg sudo
+
+Previous version of Canvas used *ruby 2.5* which is part of *Debian 10*, but from *Sep. 2020*, **ruby 2.6** is required:
+
+    root@server:/$ apt-get install software-properties-common
+    root@server:/$ add-apt-repository ppa:brightbox/ruby-ng
+    root@server:/$ apt-get update
+     
+    root@server:/$ apt install ruby2.6 ruby2.6-dev 
+
 
 Nodejs 10.x is required, and also available in Debian 10+  
 
