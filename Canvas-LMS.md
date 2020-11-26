@@ -140,6 +140,10 @@ This config file is useful if you don't want to run a consul cluster with canvas
     root@server:/var/canvas$  cp config/dynamic_settings.yml.example config/dynamic_settings.yml
     root@server:/var/canvas$  nano config/dynamic_settings.yml
 
+On Rich Content Editor settings, you can find more information [here](https://github.com/EpeR1/canvas-on-debian/wiki/Canvas-LMS-Rich-Content-Editor).
+
+
+
 ### Database configuration
 
 Now we need to set up your database configuration to point to your Postgres server and your production databases. Open the file *config/database.yml*, and find the **production** environment section. You can open this file with an editor like this:
@@ -149,6 +153,8 @@ Now we need to set up your database configuration to point to your Postgres serv
 
 Update this section to reflect your Postgres server's location and authentication credentials. This is the place you will put the password and database name, along with anything else you set up, from the Postgres setup steps.
 
+
+
 ### Outgoing mail configuration
 
 For Canvas to work properly, you need an outgoing SMTP mail server. All you need to do is get valid outgoing SMTP settings. Open config/outgoing_mail.yml:
@@ -156,9 +162,16 @@ For Canvas to work properly, you need an outgoing SMTP mail server. All you need
     root@server:/var/canvas$  cp config/outgoing_mail.yml.example config/outgoing_mail.yml
     root@server:/var/canvas$  nano config/outgoing_mail.yml
 
-Find the **production** section and configure it to match your SMTP provider's settings. Note that the *domain* and *outgoing_address* fields are not for SMTP, but are for Canvas. *domain* is required, and is the domain name that outgoing emails are expected to come from. *outgoing_address* is optional, and if provided, will show up as the address in the *From* field of emails Canvas sends.
+* Find the **production** section and configure it to match your SMTP provider's settings.  
+* **Note:** That the *domain* and *outgoing_address* fields are not for SMTP, but are for Canvas.  
+ *domain* is required, and is the domain name that outgoing emails are expected to come from.  
+ *outgoing_address* is optional, and if provided, will show up as the address in the *From* field of emails Canvas sends.
 
-If you don't want to use authentication, simply comment out the lines for *user_name*, *password*, and *authentication*.
+* If you don't want to use authentication, simply comment out the lines for *user_name*, *password*, and *authentication*.
+
+* More details of the mail configuration are [here](https://github.com/EpeR1/canvas-on-debian/wiki/Canvas-LMS-Mail-Settings).
+
+
 
 
 ### URL configuration
@@ -170,6 +183,8 @@ In many notification emails, and other events that aren't triggered by a web req
 
 Note that the optional files_domain field is required if you plan to host user-uploaded files and wish to be secure, or if you want to allow custom Javascript in custom themes. files_domain must be a different hostname from the browser's perspective, even though it can be the same Apache server, and even the same IP address.
 
+
+
 ### Security configuration
 
 You must insert randomized strings of at least 20 characters in this file:
@@ -178,6 +193,11 @@ You must insert randomized strings of at least 20 characters in this file:
     root@server:/var/canvas$  nano config/security.yml
 
     
+## Live Config
+
+**Note:** If you are changing these settings on a live system, **Don't forget to restart** *Apache2 passenger* application, and the Canvas *background job manager* also!
+
+
     
     
 ## Generate Assets
