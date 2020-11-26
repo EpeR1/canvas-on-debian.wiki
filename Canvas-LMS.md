@@ -45,7 +45,7 @@ Canvas now prefers yarn instead of npm.
       root@server:/$ sudo apt update && sudo apt install yarn
  
  * **Note #3:** If Canvas's folder is available already, you can install the node modules also:  
- (but not required in this point)
+ (but not required at this point)
 
        root@server:/$ cd /var/canvas  
        root@server:/var/canvas$ yarn install  
@@ -64,9 +64,10 @@ You can do so by running the following commands:
     root@server:/$ sudo -u postgres psql -c "alter user $USER with superuser" postgres
 
 
-You'll want to set up a Canvas user inside of Postgres. Note that in the below commands, you'll want to replace localhost with the hostname of the server Canvas is running on, if Canvas is running on a different server than Postgres.  
+You will need to set up a Canvas user inside of Postgres.  
+**Note:**  In the commands below, you'll need to replace **localhost** with the hostname of the server where Canvas is running on, if Canvas is running on a different server from Postgres.  
 
-    # createuser will prompt you for a password for database user
+    # createuser will prompt you for a password for database user:
     root@server:/$ sudo -u postgres createuser canvas --no-createdb \
                           --no-superuser --no-createrole --pwprompt
     root@server:/$ sudo -u postgres createdb canvas_production --owner=canvas
@@ -76,7 +77,7 @@ You'll want to set up a Canvas user inside of Postgres. Note that in the below c
     
 ## Getting the code
 
-The Canvas's code location, where it will run from, in this example will be: `/var/canvas`, but you can choose something else.  
+The Canvas code location, where it will run from, in this example will be: `/var/canvas`, but you can choose something else.  
 We'll be referring to `/var/canvas` (or whatever you chose) as your Rails application root.  
 
 ### Using Git
