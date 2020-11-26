@@ -90,7 +90,11 @@ For **POP3**
 
 
 ## NOTE 1
-If your server are running a Postfix service along with Canvas instance, you can choose the **file source**, for incoming, and the **Sendmail** for outgoing mail service, when your Postfix is configured with `home_mailbox = ` maildir storage format.
+If your server are running a Postfix service along with Canvas instance, you can choose the **file source**, for incoming, and the **Sendmail** for outgoing mail service, when your Postfix is configured with `home_mailbox = mail/` maildir storage format.
 
 ## NOTE 2
-Don't forget to **restart** the **Apache2 Passenger** and the **Canvas Background Job** service, after the config modification!
+Don't forget to **restart** the **Apache2 Passenger** and the **Canvas Background Job** service, after the config modification!ű
+
+    /etc/init.d/apache2 restart 
+    /etc/init.d/canvas_init stop 
+    /etc/init.d/canvas_init start
