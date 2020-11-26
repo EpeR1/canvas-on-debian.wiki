@@ -181,7 +181,7 @@ In many notification emails, and other events that aren't triggered by a web req
     root@server:/var/canvas$  cp config/domain.yml.example config/domain.yml
     root@server:/var/canvas$  nano config/domain.yml
 
-Note that the optional files_domain field is required if you plan to host user-uploaded files and wish to be secure, or if you want to allow custom Javascript in custom themes. files_domain must be a different hostname from the browser's perspective, even though it can be the same Apache server, and even the same IP address.
+**Note:** The optional *files_domain* field is required if you plan to host user-uploaded files and wish to be secure, or if you want to allow custom Javascript in custom themes. *files_domain* must be a different hostname from the browser's perspective, even though it can be the same Apache server, and even the same IP address.
 
 
 
@@ -193,7 +193,7 @@ You must insert randomized strings of at least 20 characters in this file:
     root@server:/var/canvas$  nano config/security.yml
 
     
-## Live Config
+## Live Configuration Update
 
 **Note:** If you are changing these settings on a live system, **Don't forget to restart** *Apache2 passenger* application, and the Canvas *background job manager* also!
 
@@ -245,7 +245,7 @@ Note that this initial setup will interactively prompt you to create an administ
 
 
 ## Canvas ownership
-### Making sure Canvas can't write to more things than it should.
+### Making sure Canvas can't write to more things than it should!
 
     root@server:/$  chown -R root:root /var/canvas
     root@server:/$  cd /var/canvas
@@ -266,6 +266,7 @@ Note that once you change these settings, to modify the configuration files henc
 ## Making sure to use the "most restrictive" permissions
 
 Passenger will choose the user to run the application based on the **ownership** settings of `config/environment.rb` (you can view the ownership settings via the ls -l command). Note that it is probably wise to ensure that the ownership settings of all other files besides the ones with permissions set just above are restrictive, and only allow your canvasuser user account to read the rest of the files.
+
 
 
 ## Apache configuration
@@ -307,7 +308,7 @@ Next, we need to make sure your Apache configuration supports SSL. Debian/Ubuntu
 
     root@server:/$  a2enmod  ssl
 
- You can use **Let's Encrypt** with Apache2 (**mod_md**)
+ You can use **Let's Encrypt** with Apache2 [**mod_md**](http://www.ins.nat.tn/manual/en/mod/mod_md.html)
     
 
     
@@ -319,6 +320,17 @@ Now, we need to make a VirtualHost for your app. On Debian/Ubuntu, we are going 
     root@server:/$  nano /etc/apache2/sites-available/canvas.conf
 
 In the new file, or new spot, depending, you want to place the following snippet. You will want to modify the lines designated ServerName(2), ServerAdmin(2), DocumentRoot(2), SetEnv(2), Directory(2), and probably SSLCertificateFile(1) and SSLCertificateKeyFile(1), discussed below in the "Note about SSL Certificates".
+
+     #If you want to start Canvas appllication automatically by Apache2, use the following:
+     
+     <IfModule mod_passenger.c>
+        PassengerPreStart https://canvas.example.com/
+        PassengerPreStart https://rce.canvas.example.com/api
+    </IfModule>
+    
+    
+        
+    #On http (port 80) we are using a single redirection to https. 
 
     <VirtualHost *:80>
       ServerName canvas.example.com
@@ -336,15 +348,18 @@ In the new file, or new spot, depending, you want to place the following snippet
         CustomLog ${APACHE_LOG_DIR}/canvas_access.log combined
     </VirtualHost>
     
-    
-        
+       
+     
+            
     <VirtualHost *:443>
       ServerName canvas.example.com
       ServerAlias canvasfiles.example.com
       ServerAdmin youremail@example.com
       
       DocumentRoot /var/canvas/public
-      
+
+    #If Passenger doesn't recognise the credentials correctly, configure as below:
+
       PassengerUser www-canvas
     #  SetEnv RAILS_ENV production
       PassengerAppEnv production
