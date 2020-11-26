@@ -47,12 +47,14 @@ For **SMTP over STARTTLS:**
       outgoing_address: "canvas@canvas.example.com"
       default_name: "Your Canvas Application"
 
-More info about Rails Action Mailer are [here](https://guides.rubyonrails.org/action_mailer_basics.html)
 
 ## NOTE
 
-On the **Site Admin** Settings, set, the *"Course level overrides for notification preferences hidde"* feature to **OFF** !
+On the **Site Admin** Settings, set, the **Course level overrides for notification preferences [hidden]** feature to **OFF** !
 
+More info about Rails Action Mailer are [here](https://guides.rubyonrails.org/action_mailer_basics.html)
+
+---------------------------------------------
 
 # Incoming Mail 
 
