@@ -51,3 +51,46 @@ More info about Rails Action Mailer are [here](https://guides.rubyonrails.org/ac
 
 
 # Incoming Mail 
+
+Outgoing mail settings are in the `/var/canvas/config/incoming_mail.yml`, (where the /var/canvas is your canvas-root)  
+You can choose **File**, or **IMAP** or **POP3** modes for email source.
+
+An example for **FILE**
+
+    production:
+      run_periodically: true
+      directory:
+        folder: "/path/to/maildir"   #or "../mail/new" If your canvas-user homedir is: "/var/canvas", and maildir is: "$HOME/mail"
+
+
+For **IMAP**
+
+    production:
+      run_periodically: true
+      imap:
+        server: "imap.server.example.com"
+        port: 993
+        ssl: true
+        filter: ALL
+        username: "imap-user"
+        password: "imap-user-password"
+
+
+For **POP3**
+
+    production:
+      run_periodically: true
+      imap:
+        server: "pop3.server.example.com"
+        port: 995
+        ssl: true
+        filter: ALL
+        username: "pop3-user"
+        password: "pop3-user-password"
+
+
+## NOTE 1
+If your server are running a Postfix service along with Canvas instance, you can choose the **file source**, for incoming, and the **Sendmail** for outgoing mail service, when your Postfix is configured with `home_mailbox = ` maildir storage format.
+
+## NOTE 2
+Don't forget to **restart** the **Apache2 Passenger** and the **Canvas Background Job** service, after the config modification!
